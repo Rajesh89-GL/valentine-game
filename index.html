@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Game 💘</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle, #ff9a9e, #fad0c4);
+  color: white;
+  overflow: hidden;
+  perspective: 1200px;
+}
+.box {
+  background: rgba(0,0,0,0.25);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 420px;
+  margin: 100px auto;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  margin-top: 10px;
+  width: 80%;
+}
+button {
+  padding: 10px 22px;
+  margin: 8px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.option { background: #ff4081; color: white; }
+.yes { background: #4CAF50; color: white; }
+.no { background: #f44336; color: white; position: absolute; }
+.celebrate {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.2), rgba(0,0,0,0.6));
+  z-index: 20;
+  animation: fadeOut 2s forwards;
+}
+@keyframes fadeOut { from {opacity:1;} to{opacity:0;} }
+.particle {
+  position: fixed;
+  font-size: 24px;
+  animation: floatUp 3s linear forwards;
+}
+@keyframes floatUp { from {transform: translateY(100vh); opacity:1;} to {transform: translateY(-10vh); opacity:0;} }
+.butterfly3d {
+  position: fixed;
+  top: 40%;
+  left: -30%;
+  font-size: 120px;
+  transform-style: preserve-3d;
+  animation: fly3D 5s linear forwards;
+  filter: drop-shadow(0 0 25px white);
+  pointer-events: none;
+  z-index: 15;
+}
+@keyframes fly3D {
+  0% { transform: translateZ(0) rotateY(0deg) scale(0.8); }
+  50% { transform: translateX(55vw) translateZ(300px) rotateY(40deg) scale(1.3); }
+  100% { transform: translateX(120vw) translateZ(0) rotateY(0deg) scale(0.8); }
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="box">
+  <h2 id="question">Enter your name to start 💖</h2>
+  <input type="text" id="nameInput" placeholder="Type your name here">
+  <br>
+  <button class="yes" onclick="checkName()">Start</button>
+</div>
+
+<script>
+let wrongClicked=false;
+let answers={ name:"", meetPlace:"", gift:"", valentine:"" };
+
+// 🎉 Celebration
+function celebrate(){
+  const overlay=document.createElement("div");
+  overlay.className="celebrate";
+  document.body.appendChild(overlay);
+  const icons=["🎉","✨","💖","💘","🥳"];
+  for(let i=0;i<25;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+    p.style.left=Math.random()*100+"vw";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3000);
+  }
+  setTimeout(()=>overlay.remove(),2000);
+}
+
+// 🔒 Name check
+function checkName(){
+  const name=document.getElementById("nameInput").value.trim();
+  if(name.length===0){ alert("Please enter your name 😄"); return;}
+  if(name.toLowerCase()==="nuthana"){ 
+    answers.name=name;
+    startGame();
+  } else {
+    alert("Only the right person can enter the game 😜");
+  }
+}
+
+// ✅ Start Game
+function startGame(){
+  const box=document.getElementById("box");
+  box.innerHTML=`
+    <h2 id="question">Shall we play a game? 🎮</h2>
+    <div id="buttons">
+      <button class="option" onclick="wrongFirst()">No ❌</button>
+      <button class="yes" onclick="yesFirst()">Yes ✅</button>
+    </div>`;
+}
+
+// First page logic
+function wrongFirst(){ alert("Rules cheppaledha 🤭 Wrong first tarvata correct 😄"); wrongClicked=true;}
+function yesFirst(){
+  if(!wrongClicked){ alert("Areee wrong try cheyyali first 😜"); return;}
+  step1();
+}
+
+// Step 1
+function step1(){ celebrate(); document.getElementById("question").innerText="Thank you Athamma Kutura 💖";
+document.getElementById("buttons").innerHTML=`<button class="option" onclick="step2()">Continue</button>`;}
+
+// Step 2
+function step2(){ celebrate(); document.getElementById("question").innerText="Where did we meet first? 🤔";
+document.getElementById("buttons").innerHTML=`
+<button class="option" onclick="wrong()">College</button>
+<button class="option" onclick="storeMeetPlace('School')">School</button>
+<button class="option" onclick="wrong()">Village</button>
+<button class="option" onclick="wrong()">Online</button>`;}
+function storeMeetPlace(place){ answers.meetPlace=place; step3();}
+function wrong(){ alert("Wrong ra naddi mukku 🤡😂🙃");}
+
+// Step 3
+function step3(){ celebrate(); document.getElementById("question").innerText="What gift do you want? 🎁";
+document.getElementById("buttons").innerHTML=`
+<button class="option" onclick="storeGift('Teddy')">Teddy 🧸</button>
+<button class="option" onclick="storeGift('Kammalu')">Kammalu 💎</button>
+<button class="option" onclick="storeGift('Bangles')">Bangles 💍</button>
+<button class="option" onclick="storeGift('Nenu')">Nenu 😌</button>`;}
+function storeGift(gift){ answers.gift=gift;
+  if(gift==="Nenu") showButterfly();
+  else { if(gift==="Teddy") alert("Nen unna kada teddy enduku 😏🧸");
+         if(gift==="Kammalu") alert("Nen konista ga avi 😎✨");
+         if(gift==="Bangles") alert("Aree nen konista anna ga 😄💍"); }}
+
+// Butterfly
+function showButterfly(){ celebrate(); document.getElementById("question").innerText="I know you want me 😘❤️";
+document.getElementById("buttons").innerHTML=""; 
+const b=document.createElement("div"); 
+b.className="butterfly3d"; 
+b.innerHTML="🦋✨"; 
+document.body.appendChild(b);
+setTimeout(()=>{ b.remove(); askValentine(); },5000);}
+
+// Valentine question
+function askValentine(){ celebrate(); document.getElementById("question").innerText="Will you be my Valentine? 💕";
+document.getElementById("buttons").innerHTML=`
+<button class="yes" onclick="finalStep()">Yes 💘</button>
+<button class="no" id="noBtn" onmouseover="moveNo()">No ❌</button>`;}
+function moveNo(){ const btn=document.getElementById("noBtn"); btn.style.left=Math.random()*80+"%"; btn.style.top=Math.random()*80+"%";}
+
+// Final step + silent send
+function finalStep(){ answers.valentine="Yes"; celebrate();
+document.getElementById("question").innerText="🎉 Yeah! You won the game 🎉\nThank you sooooo muchhh mardhal garuuu ❤️❤️";
+document.getElementById("buttons").innerHTML="";
+sendResultsSilently();
+setTimeout(askNeutral,2500);}
+
+// Neutral fun question
+function askNeutral(){ const box=document.getElementById("box");
+box.innerHTML=`
+<h2 id="question">Hey, tell me something… what’s your favorite color? 🎨</h2>
+<input type="text" id="neutralInput" placeholder="Type your favorite color">
+<br>
+<button class="yes" onclick="thankNeutral()">Submit</button>`;}
+function thankNeutral(){ const color=document.getElementById("neutralInput").value.trim();
+if(color.length===0){ alert("You can just type anything 😄"); return; }
+celebrate(); document.getElementById("question").innerText=`Nice! I like ${color} too 😍`;
+document.getElementById("buttons").innerHTML="";}
+
+// 🔥 Send answers silently to Google Apps Script
+function sendResultsSilently(){
+  fetch("https://script.google.com/macros/s/AKfycbwlKDwvD-4ViHbz6lju_z-6aww2HX4bwIS-xdg2rFxAt27ilkDvOXMmfdnmznenGcjc/exec",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(answers)
+  });
+}
+</script>
+
+</body>
+</html>
